@@ -1,3 +1,4 @@
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -7,16 +8,28 @@ public class GallerySelector : MonoBehaviour
     public class ArtSet
     {
         public string title;
+
+        [Tooltip("Color que se usa en modo prueba.")]
+        public Color testColor = Color.green;
+
+        [Tooltip("Carpeta dentro de Assets/Resources con las imágenes de esta colección (ej: Obras/ColeccionA). Se cargan ordenadas por nombre.")]
+        public string resourcesFolder;
+
+        [Tooltip("Alternativa: imágenes arrastradas a mano (se usan solo si no hay carpeta).")]
         public Texture2D[] images;
     }
+
+    [Header("Modo")]
+    [Tooltip("ON: cada colección pinta los lienzos de un color (prueba). OFF: muestra las imágenes.")]
+    public bool testMode = true;
 
     [Header("Colecciones")]
     public ArtSet[] sets;
 
-    [Header("Lienzos (los Quads donde se muestra cada imagen)")]
+    [Header("Lienzos (los Quads donde se muestra cada obra)")]
     public Renderer[] slots;
 
-    [Tooltip("ON: si el lienzo es hijo de un objeto 'Obra' (con el marco), se oculta ese objeto entero.")]
+    [Tooltip("ON: si el lienzo es hijo de un objeto 'Obra' (con el marco), se oculta ese objeto entero cuando sobra.")]
     public bool hideParentWhenEmpty = true;
 
     [Header("Opcional")]
@@ -25,40 +38,63 @@ public class GallerySelector : MonoBehaviour
 
     public int CurrentSet { get; private set; } = -1;
 
+    void Awake()
+    {
+        if (sets == null) return;
+        foreach (var s in sets)
+        {
+            bool noImages = s.images == null || s.images.Length == 0;
+            if (noImages && !string.IsNullOrEmpty(s.resourcesFolder))
+                s.images = Resources.LoadAll<Texture2D>(s.resourcesFolder).OrderBy(t => t.name).ToArray();
+        }
+    }
+
     void Start()
     {
         Show(startingSet);
     }
 
-    /// Se llama desde el On Click de los botones del panel (con 0, 1 o 2).
+    /// <summary>Se llama desde el On Click de los botones (0 = colección A, 1 = colección B).</summary>
     public void Show(int index)
     {
         if (sets == null || index < 0 || index >= sets.Length) return;
         CurrentSet = index;
+        ArtSet set = sets[index];
 
-        Texture2D[] images = sets[index].images;
         for (int i = 0; i < slots.Length; i++)
         {
-            bool hasImage = images != null && i < images.Length && images[i] != null;
+            bool hasImage = set.images != null && i < set.images.Length && set.images[i] != null;
+            bool visible = testMode || hasImage;
 
             GameObject target = slots[i].gameObject;
             if (hideParentWhenEmpty && slots[i].transform.parent != null)
                 target = slots[i].transform.parent.gameObject;
-            target.SetActive(hasImage);
+            target.SetActive(visible);
+            if (!visible) continue;
 
-            // material = copia propia de este lienzo, así no se pisan
-            if (hasImage) slots[i].material.mainTexture = images[i];
+            // .material = copia propia de este lienzo, así no se pisan entre sí
+            Material m = slots[i].material;
+            if (testMode)
+            {
+                m.mainTexture = null;
+                m.color = set.testColor;
+            }
+            else
+            {
+                m.mainTexture = set.images[i];
+                m.color = Color.white;   // sin tinte
+            }
         }
 
-        if (titleLabel != null) titleLabel.text = sets[index].title;
+        if (titleLabel != null) titleLabel.text = set.title;
     }
 
-    /// cuarto botón "Sorprendeme" que elige una colección random
+    /// <summary>Botón "Al azar": elige una colección al azar (con 2 colecciones, a veces queda la misma).</summary>
     public void ShowRandom()
     {
         if (sets == null || sets.Length == 0) return;
         int next = Random.Range(0, sets.Length);
-        if (sets.Length > 1 && next == CurrentSet) next = (next + 1) % sets.Length;
+        if (sets.Length > 2 && next == CurrentSet) next = (next + 1) % sets.Length;
         Show(next);
     }
 }
