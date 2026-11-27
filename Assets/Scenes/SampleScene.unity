@@ -11064,7 +11064,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GallerySelector
   testMode: 1
-  sets: []
+  sets:
+  - title: ColeccionA
+    testColor: {r: 1, g: 0.5801887, b: 0.65081173, a: 1}
+    resourcesFolder: 
+    images: []
+  - title: ColeccionB
+    testColor: {r: 0.58991355, g: 0.9433962, b: 0.4761481, a: 1}
+    resourcesFolder: 
+    images: []
   slots:
   - {fileID: 59896836085824222}
   - {fileID: 488478953}
@@ -11358,7 +11366,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1302340044}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1268321581}
+        m_TargetAssemblyTypeName: GallerySelector, Assembly-CSharp
+        m_MethodName: Show
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 1
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1302340044
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13060,7 +13080,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1553473291}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1268321581}
+        m_TargetAssemblyTypeName: GallerySelector, Assembly-CSharp
+        m_MethodName: Show
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1553473291
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13554,7 +13586,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1609085502}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1268321581}
+        m_TargetAssemblyTypeName: GallerySelector, Assembly-CSharp
+        m_MethodName: ShowRandom
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1609085502
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -57,9 +57,12 @@ public class GallerySelector : MonoBehaviour
     /// <summary>Se llama desde el On Click de los botones (0 = colección A, 1 = colección B).</summary>
     public void Show(int index)
     {
+        Debug.Log("Show llamado: " + index + " | sets=" + (sets == null ? -1 : sets.Length));
+
         if (sets == null || index < 0 || index >= sets.Length) return;
         CurrentSet = index;
         ArtSet set = sets[index];
+        Debug.Log($"Show {index} | testMode={testMode} | slots={slots.Length} | color={set.testColor}");
 
         for (int i = 0; i < slots.Length; i++)
         {
@@ -97,4 +100,7 @@ public class GallerySelector : MonoBehaviour
         if (sets.Length > 2 && next == CurrentSet) next = (next + 1) % sets.Length;
         Show(next);
     }
+    [ContextMenu("TEST: colección A")] void TestA() { Show(0); }
+    [ContextMenu("TEST: colección B")] void TestB() { Show(1); }
+    [ContextMenu("TEST: al azar")] void TestRandom() { ShowRandom(); }
 }
