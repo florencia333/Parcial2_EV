@@ -85,7 +85,9 @@ public class GallerySelector : MonoBehaviour
             else
             {
                 m.mainTexture = set.images[i];
-                m.color = Color.white;   // sin tinte
+                m.mainTextureScale = Vector2.one;
+                m.mainTextureOffset = Vector2.zero;
+                m.color = Color.white;
             }
         }
 

@@ -277,7 +277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feeef8d85de8db242bdda70cc7ff5acd, type: 3}
   m_Name: OculusTouchControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.OculusTouchControllerProfile
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Oculus Touch Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.oculustouch
@@ -576,7 +576,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4b862ee14fb479fbfe5fffe655d3ed3, type: 3}
   m_Name: MetaQuestTouchProControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchProControllerProfile
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Touch Pro Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestpro
@@ -727,27 +727,27 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: 5009202226321208634}
-  - {fileID: -7989176953418262971}
-  - {fileID: 2219033645369124685}
-  - {fileID: -8437509138619952942}
-  - {fileID: -7711612873088120169}
-  - {fileID: -4684254792247532677}
   - {fileID: -7388567511340922493}
-  - {fileID: 80398375795662031}
-  - {fileID: 3530466996944754401}
-  - {fileID: -6687644581659322387}
-  - {fileID: -5570606192979074503}
-  - {fileID: 4351721664664396006}
-  - {fileID: 4635583467308398032}
-  - {fileID: -2065359040896542621}
+  - {fileID: 2219033645369124685}
+  - {fileID: -4684254792247532677}
   - {fileID: 6173653144087372321}
-  - {fileID: -7179931871267244616}
-  - {fileID: -8017591118152806033}
-  - {fileID: 8478335862700555738}
-  - {fileID: 8079470374092337051}
   - {fileID: -9094440833283299097}
+  - {fileID: -7711612873088120169}
+  - {fileID: 3530466996944754401}
+  - {fileID: 8079470374092337051}
+  - {fileID: -6687644581659322387}
+  - {fileID: 80398375795662031}
+  - {fileID: 8478335862700555738}
+  - {fileID: 4635583467308398032}
+  - {fileID: 4351721664664396006}
   - {fileID: -2477637438562230707}
+  - {fileID: -7179931871267244616}
+  - {fileID: -7989176953418262971}
+  - {fileID: -5570606192979074503}
+  - {fileID: -2065359040896542621}
+  - {fileID: 5009202226321208634}
+  - {fileID: -8437509138619952942}
+  - {fileID: -8017591118152806033}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -822,7 +822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b7365b139f7aec43b23d26b7a48b5a6, type: 3}
   m_Name: MetaQuestTouchPlusControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchPlusControllerProfile
-  m_enabled: 0
+  m_enabled: 1
   nameUi: Meta Quest Touch Plus Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestplus
